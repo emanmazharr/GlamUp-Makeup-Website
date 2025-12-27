@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - GlamUp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html#products">Products</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#contact">Contact</a>
+        <span class="cart-icon" onclick="openCart()" style="cursor: pointer;">
+            🛒 Cart
+            <span class="cart-count" id="cart-count" style="display: none;">0</span>
+        </span>
+    </nav>
+
+    <!-- Blog Header -->
+    <header style="background: linear-gradient(135deg, #d63384 0%, #ff6b9d 100%); color: white; text-align: center; padding: 80px 20px;">
+        <h1 style="font-size: 45px; margin: 0;">Beauty Blog</h1>
+        <p style="font-size: 20px; margin-top: 10px;">Tips, Trends & Tutorials</p>
+    </header>
+
+    <!-- Blog Posts -->
+    <section class="section">
+        <h2>Latest Articles</h2>
+        <div id="blog-grid" class="blog-grid"></div>
+    </section>
+
+    <!-- Blog Post Detail (hidden by default) -->
+    <div id="blog-detail" style="display: none; max-width: 900px; margin: 0 auto; padding: 40px 20px;">
+        <button onclick="showBlogList()" style="background: #d63384; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin-bottom: 20px;">← Back to Blog</button>
+        <article id="blog-article" style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <h1 id="blog-title" style="font-size: 32px; margin-bottom: 15px; color: #333;"></h1>
+            <div id="blog-meta" style="color: #999; margin-bottom: 20px; font-size: 14px;"></div>
+            <img id="blog-image" src="" alt="" style="width: 100%; border-radius: 10px; margin-bottom: 30px;">
+            <div id="blog-content" style="line-height: 1.8; color: #555; font-size: 16px;"></div>
+        </article>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 GlamUp | All Rights Reserved</p>
+        <p>
+            <a href="#">Instagram</a> | 
+            <a href="#">Facebook</a> | 
+            <a href="#">YouTube</a>
+        </p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart" onclick="closeCart()">&times;</button>
+            </div>
+            <div id="cart-items" class="cart-items"></div>
+            <div id="checkout-btn" style="display: block;">
+                <div class="cart-total" id="cart-total">Total: $0.00</div>
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+            <div id="checkout-form-container" style="display: none;">
+                <h3 style="margin-bottom: 20px;">Checkout</h3>
+                <form onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="checkout-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="checkout-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="checkout-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" id="checkout-address" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="checkout-city" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ZIP Code</label>
+                        <input type="text" id="checkout-zip" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select id="payment-method" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 16px;">
+                            <option value="credit-card">Credit Card</option>
+                            <option value="debit-card">Debit Card</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="cash-on-delivery">Cash on Delivery</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Show blog list
+        window.showBlogList = function() {
+            const blogDetail = document.getElementById('blog-detail');
+            const section = document.querySelector('.section');
+            if (blogDetail) blogDetail.style.display = 'none';
+            if (section) section.style.display = 'block';
+            // Reload blog posts
+            loadBlogPosts();
+            // Clear URL parameter
+            window.history.pushState({}, '', 'blog.html');
+        };
+
+        // showBlogDetail is defined in script.js as a global function
+
+        // Load blog posts on page load (will be handled by script.js DOMContentLoaded)
+        // But also handle it here for blog.html specifically
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initBlogPage);
+        } else {
+            initBlogPage();
+        }
+        
+        function initBlogPage() {
+            // Check if we should show a specific blog post from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const postId = urlParams.get('id');
+            if (postId) {
+                showBlogDetail(postId);
+            } else {
+                // Load blog list
+                loadBlogPosts().then(() => {
+                    console.log('Blog posts loaded successfully');
+                }).catch(err => {
+                    console.error('Error loading blog posts:', err);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
+

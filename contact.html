@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact GlamUp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html#products">Products</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <span class="cart-icon" onclick="openCart()" style="cursor: pointer;">
+            🛒 Cart
+            <span class="cart-count" id="cart-count" style="display: none;">0</span>
+        </span>
+    </nav>
+
+    <!-- Contact Header -->
+    <header style="background: linear-gradient(135deg, #d63384 0%, #ff6b9d 100%); color: white; text-align: center; padding: 80px 20px;">
+        <h1 style="font-size: 45px; margin: 0;">Contact Us</h1>
+        <p style="font-size: 20px; margin-top: 10px;">We'd Love to Hear From You</p>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div>
+                <h2 style="color: #d63384; margin-bottom: 20px;">Get in Touch</h2>
+                <p style="font-size: 18px; line-height: 1.8; margin-bottom: 30px;">
+                    Have a question or feedback? We're here to help! Fill out the form and we'll get back to you as soon as possible.
+                </p>
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #d63384; margin-bottom: 15px;">Contact Information</h3>
+                    <p style="margin-bottom: 10px;"><strong>Email:</strong> info@glamup.com</p>
+                    <p style="margin-bottom: 10px;"><strong>Phone:</strong> +1 (555) 123-4567</p>
+                    <p style="margin-bottom: 10px;"><strong>Address:</strong> 123 Beauty Street, Makeup City, MC 12345</p>
+                </div>
+            </div>
+            <div>
+                <form class="checkout-form" onsubmit="submitContact(event)">
+                    <h3 style="margin-bottom: 20px; color: #d63384;">Send us a Message</h3>
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="contact-name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" id="contact-email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" id="contact-subject" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="contact-message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                    <p id="contact-response" style="margin-top: 15px; text-align: center; font-weight: bold;"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 GlamUp | All Rights Reserved</p>
+        <p>
+            <a href="#">Instagram</a> | 
+            <a href="#">Facebook</a> | 
+            <a href="#">YouTube</a>
+        </p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart" onclick="closeCart()">&times;</button>
+            </div>
+            <div id="cart-items" class="cart-items"></div>
+            <div id="checkout-btn" style="display: block;">
+                <div class="cart-total" id="cart-total">Total: $0.00</div>
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+            <div id="checkout-form-container" style="display: none;">
+                <h3 style="margin-bottom: 20px;">Checkout</h3>
+                <form onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="checkout-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="checkout-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="checkout-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" id="checkout-address" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="checkout-city" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ZIP Code</label>
+                        <input type="text" id="checkout-zip" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select id="payment-method" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 16px;">
+                            <option value="credit-card">Credit Card</option>
+                            <option value="debit-card">Debit Card</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="cash-on-delivery">Cash on Delivery</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Contact form submission
+        async function submitContact(event) {
+            event.preventDefault();
+            const data = {
+                name: document.getElementById('contact-name').value,
+                email: document.getElementById('contact-email').value,
+                subject: document.getElementById('contact-subject').value,
+                message: document.getElementById('contact-message').value
+            };
+            
+            try {
+                const response = await fetch('/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                const responseElement = document.getElementById('contact-response');
+                if (response.ok && result.success) {
+                    responseElement.textContent = result.message;
+                    responseElement.style.color = 'green';
+                    document.querySelector('form').reset();
+                } else {
+                    responseElement.textContent = result.error || 'Error sending message.';
+                    responseElement.style.color = 'red';
+                }
+            } catch (error) {
+                document.getElementById('contact-response').textContent = 'Error sending message.';
+                document.getElementById('contact-response').style.color = 'red';
+            }
+        }
+    </script>
+</body>
+</html>

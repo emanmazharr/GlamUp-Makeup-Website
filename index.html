@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlamUp - Makeup & Beauty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#home">Home</a>
+        <a href="about.html">About</a>
+        <a href="#products">Products</a>
+        <a href="blog.html">Blog</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <span class="cart-icon" onclick="openCart()" style="cursor: pointer;">
+            🛒 Cart
+            <span class="cart-count" id="cart-count" style="display: none;">0</span>
+        </span>
+    </nav>
+
+    <!-- Hero Section with Video -->
+    <header class="hero-section">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="videos/video1.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <h1>GlamUp</h1>
+            <p>Your Beauty, Our Passion</p>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <h2>Welcome to GlamUp!</h2>
+        <p style="font-size:18px; max-width:650px; margin:auto; line-height:1.6;">
+            Discover premium makeup products that bring out your natural beauty and help you shine every day.
+        </p>
+        <img src="images/model lip pic2.jpeg" alt="Makeup Banner" 
+             style="margin-top:35px; max-width:600px; width:100%; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section section-alt">
+        <h2>About Us</h2>
+        <p style="max-width:700px; margin:auto; font-size:18px; line-height:1.7; margin-top:15px;">
+            At GlamUp, we believe makeup is more than beauty—it's confidence. 
+            We bring you affordable, trendy, and high-quality products that make you feel your best every day.
+        </p>
+        <img src="images/model blush pic.jpeg" alt="About Makeup" 
+             style="margin-top:30px; max-width:600px; width:100%; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+        <br>
+        <video width="600" controls style="margin-top:30px; max-width:100%; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+            <source src="videos/video2.mp4" type="video/mp4">
+        </video>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <h2>Our Products</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="images/lipstick.jpeg" alt="Lipstick" class="product-image">
+                <h4 class="product-name">Lipstick</h4>
+                <p class="product-price">Rs. 1,250</p>
+                <button class="add-to-cart-btn" onclick="addToCart('lipstick-1', 'Lipstick', 1250, 'images/lipstick.jpeg')">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/foundation.jpeg" alt="Foundation" class="product-image">
+                <h4 class="product-name">Foundation</h4>
+                <p class="product-price">Rs. 2,100</p>
+                <button class="add-to-cart-btn" onclick="addToCart('foundation-1', 'Foundation', 2100, 'images/foundation.jpeg')">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/eyeshadow.jpeg" alt="Eyeshadow Palette" class="product-image">
+                <h4 class="product-name">Eyeshadow Palette</h4>
+                <p class="product-price">Rs. 2,500</p>
+                <button class="add-to-cart-btn" onclick="addToCart('eyeshadow-1', 'Eyeshadow Palette', 2500, 'images/eyeshadow.jpeg')">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/lip gloss.jpeg" alt="Lip gloss" class="product-image">
+                <h4 class="product-name">Lip Gloss</h4>
+                <p class="product-price">Rs. 999</p>
+                <button class="add-to-cart-btn" onclick="addToCart('lipgloss-1', 'Lip Gloss', 999, 'images/lip gloss.jpeg')">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/pink beauty blender.jpeg" alt="Beauty blender" class="product-image">
+                <h4 class="product-name">Beauty Blender</h4>
+                <p class="product-price">Rs. 1,500</p>
+                <button class="add-to-cart-btn" onclick="addToCart('blender-1', 'Beauty Blender', 1500, 'images/pink beauty blender.jpeg')">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/maskara.jpeg" alt="Mascara" class="product-image">
+                <h4 class="product-name">Mascara</h4>
+                <p class="product-price">Rs. 1,199</p>
+                <button class="add-to-cart-btn" onclick="addToCart('mascara-1', 'Mascara', 1199, 'images/maskara.jpeg')">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/highlighter.jpeg" alt="Highlighter" class="product-image">
+                <h4 class="product-name">Highlighter</h4>
+                <p class="product-price">Rs. 1,699</p>
+                <button class="add-to-cart-btn" onclick="addToCart('highlighter-1', 'Highlighter', 1699, 'images/highlighter.jpeg')">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/makeup brush.jpeg" alt="Brush set" class="product-image">
+                <h4 class="product-name">Brush Set</h4>
+                <p class="product-price">Rs. 2,999</p>
+                <button class="add-to-cart-btn" onclick="addToCart('brush-1', 'Brush Set', 2999, 'images/makeup brush.jpeg')">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/lip liner.jpeg" alt="Lip liner" class="product-image">
+                <h4 class="product-name">Lip Liner</h4>
+                <p class="product-price">Rs. 849</p>
+                <button class="add-to-cart-btn" onclick="addToCart('lipliner-1', 'Lip Liner', 849, 'images/lip liner.jpeg')">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/eyeliner.jpeg" alt="Eyeliner" class="product-image">
+                <h4 class="product-name">Eyeliner</h4>
+                <p class="product-price">Rs. 1,099</p>
+                <button class="add-to-cart-btn" onclick="addToCart('eyeliner-1', 'Eyeliner', 1099, 'images/eyeliner.jpeg')">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/blush.jpeg" alt="Blush" class="product-image">
+                <h4 class="product-name">Blush</h4>
+                <p class="product-price">Rs. 1,349</p>
+                <button class="add-to-cart-btn" onclick="addToCart('blush-1', 'Blush', 1349, 'images/blush.jpeg')">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/beauty blender.jpeg" alt="Beauty Blender" class="product-image">
+                <h4 class="product-name">Beauty Blender Pro</h4>
+                <p class="product-price">Rs. 1,849</p>
+                <button class="add-to-cart-btn" onclick="addToCart('blender-2', 'Beauty Blender Pro', 1849, 'images/beauty blender.jpeg')">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section section-alt">
+        <h2>Customer Reviews</h2>
+        <div class="reviews-section">
+            <form id="review-form" class="review-form" onsubmit="submitReview(event)">
+                <h3 style="margin-bottom: 20px;">Write a Review</h3>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="reviewer-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" id="reviewer-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Rating</label>
+                    <div class="rating-input">
+                        <span class="star" data-rating="1" onclick="setRating(1)">★</span>
+                        <span class="star" data-rating="2" onclick="setRating(2)">★</span>
+                        <span class="star active" data-rating="3" onclick="setRating(3)">★</span>
+                        <span class="star active" data-rating="4" onclick="setRating(4)">★</span>
+                        <span class="star active" data-rating="5" onclick="setRating(5)">★</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Your Review</label>
+                    <textarea id="review-comment" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Review</button>
+            </form>
+            <div id="reviews-list" class="reviews-list"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2>Contact Us</h2>
+        <form class="checkout-form" style="max-width:450px;" onsubmit="submitContact(event)">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="contact-name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="contact-email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea id="contact-message" placeholder="Your Message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+            <p id="contact-response" style="margin-top: 15px; text-align: center;"></p>
+        </form>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart" onclick="closeCart()">&times;</button>
+            </div>
+            <div id="cart-items" class="cart-items"></div>
+            <div id="checkout-btn" style="display: block;">
+                <div class="cart-total" id="cart-total">Total: $0.00</div>
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+            <div id="checkout-form-container" style="display: none;">
+                <h3 style="margin-bottom: 20px;">Checkout</h3>
+                <form onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="checkout-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="checkout-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="checkout-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" id="checkout-address" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="checkout-city" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ZIP Code</label>
+                        <input type="text" id="checkout-zip" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select id="payment-method" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 16px;">
+                            <option value="credit-card">Credit Card</option>
+                            <option value="debit-card">Debit Card</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="cash-on-delivery">Cash on Delivery</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 GlamUp | All Rights Reserved</p>
+        <p>
+            <a href="#">Instagram</a> | 
+            <a href="#">Facebook</a> | 
+            <a href="#">YouTube</a>
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Contact form submission
+        async function submitContact(event) {
+            event.preventDefault();
+            const data = {
+                name: document.getElementById('contact-name').value,
+                email: document.getElementById('contact-email').value,
+                message: document.getElementById('contact-message').value
+            };
+            
+            try {
+                const response = await fetch('/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                const responseElement = document.getElementById('contact-response');
+                if (response.ok && result.success) {
+                    responseElement.textContent = result.message;
+                    responseElement.style.color = 'green';
+                    document.querySelector('#contact form').reset();
+                } else {
+                    responseElement.textContent = result.error || 'Error sending message.';
+                    responseElement.style.color = 'red';
+                }
+            } catch (error) {
+                document.getElementById('contact-response').textContent = 'Error sending message.';
+                document.getElementById('contact-response').style.color = 'red';
+            }
+        }
+    </script>
+</body>
+</html>
